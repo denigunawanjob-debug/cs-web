@@ -41,11 +41,27 @@
   const pesan = document.getElementById("pesan");
   const tombol = document.getElementById("tombol");
 
-  tombol.onclick = function () {
-    if (pesan.value === "") return;
+  function tampilkan(teks) {
     const balon = document.createElement("p");
-    balon.textContent = pesan.value;
+    balon.textContent = teks;
     chat.appendChild(balon);
+  }
+
+  function jawab(teks) {
+    teks = teks.toLowerCase();
+    if (teks.includes("halo")) return "CS: Halo kak 👋";
+    if (teks.includes("jam")) return "CS: Kami buka jam 08.00 - 20.00 WIB.";
+    if (teks.includes("harga")) return "CS: Konsultasi mulai Rp25.000 kak.";
+    return "CS: Maaf kak, coba tanya soal jam atau harga.";
+  }
+
+  tombol.onclick = function () {
+    const teks = pesan.value;
+    if (teks === "") return;
+    tampilkan("Kamu: " + teks);
     pesan.value = "";
+    setTimeout(function () {
+      tampilkan(jawab(teks));
+    }, 600);
   };
 </script>

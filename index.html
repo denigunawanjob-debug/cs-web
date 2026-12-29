@@ -32,5 +32,20 @@
 
 <h1>Customer Service</h1>
 <p>Halo kak, ada yang bisa dibantu?</p>
-<input placeholder="Tulis pertanyaan...">
-<button>Kirim</button>
+<div id="chat"></div>
+<input id="pesan" placeholder="Tulis pertanyaan...">
+<button id="tombol">Kirim</button>
+
+<script>
+  const chat = document.getElementById("chat");
+  const pesan = document.getElementById("pesan");
+  const tombol = document.getElementById("tombol");
+
+  tombol.onclick = function () {
+    if (pesan.value === "") return;
+    const balon = document.createElement("p");
+    balon.textContent = pesan.value;
+    chat.appendChild(balon);
+    pesan.value = "";
+  };
+</script>
